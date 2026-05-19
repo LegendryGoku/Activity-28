@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RegEx and Data Type Project</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      width: 400px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    input, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .output {
+      margin-top: 15px;
+      background: #f4f4f4;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    p {
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>RegEx Mini Project</h1>
+
+    <!-- Text Input -->
+    <textarea id="text" rows="4" placeholder="Enter a sentence"></textarea>
+
+    <!-- Search Word -->
+    <input type="text" id="searchWord" placeholder="Word to search">
+
+    <!-- Replace Word -->
+    <input type="text" id="replaceWord" placeholder="Replace with">
+
+    <button onclick="replaceText()">Search & Replace</button>
+
+    <div class="output">
+      <h3>Updated Text:</h3>
+      <p id="result"></p>
+    </div>
+
+    <hr>
+
+    <!-- Number to String -->
+    <input type="number" id="numberInput" placeholder="Enter a number">
+
+    <button onclick="convertNumber()">Convert Number to String</button>
+
+    <div class="output">
+      <p id="before"></p>
+      <p id="after"></p>
+    </div>
+  </div>
+
+  <script>
+    // Function for Search and Replace using RegEx
+    function replaceText() {
+
+      // Get values from inputs
+      let text = document.getElementById("text").value;
+      let searchWord = document.getElementById("searchWord").value;
+      let replaceWord = document.getElementById("replaceWord").value;
+
+      /*
+        RegEx Syntax:
+        /word/g
+
+        g = global search
+        It replaces ALL matching words
+      */
+
+      let regex = new RegExp(searchWord, "gi");
+
+      // replace() replaces matched text
+      let updatedText = text.replace(regex, replaceWord);
+
+      document.getElementById("result").innerHTML = updatedText;
+    }
+
+    // Function for Number to String Conversion
+    function convertNumber() {
+
+      // Number data type
+      let numberValue = Number(document.getElementById("numberInput").value);
+
+      // Convert number into string
+      let stringValue = numberValue.toString();
+
+      // Display datatype before conversion
+      document.getElementById("before").innerHTML =
+        "Before Conversion: " + numberValue +
+        " | Data Type: " + typeof(numberValue);
+
+      // Display datatype after conversion
+      document.getElementById("after").innerHTML =
+        "After Conversion: " + stringValue +
+        " | Data Type: " + typeof(stringValue);
+    }
+  </script>
+
+</body>
+</html>
