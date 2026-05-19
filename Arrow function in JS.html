@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funtion's synonym</title>
+</head>
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        background-image: radial-gradient( circle 476px at 54.8% 51.5%,  rgba(168,229,253,1) 0%, rgba(244,244,254,1) 42.3%, rgba(244,244,254,1) 100.2% );
+    }
+    h1{
+        text-align: center;
+        color: #333;
+    }
+    button{
+        display: block;
+        margin: 20px auto;
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        
+    }
+    .parentButton{
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+    button:hover{
+        background-color: #45a049;
+    }
+    input{
+        display: block;
+        margin: 10px auto;
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+</style>
+<body>
+    <h1>Arrow Function in JS</h1>
+     <input type= "number" id="input" placeholder="Enter a number">
+    <input type= "number" id="input2" placeholder="Enter another number">
+    
+     <div class="parentButton"><button onclick="add()">Add</button>
+    <button onclick="multiply()">Multiply</button>
+    <button onclick="divide()">Divide</button>
+    <button onclick="subtract()">Subtract</button></div>
+    
+    <div id="output"></div>
+    <script>
+        const add = (a, b) => a + b;
+        const multiply = (a, b) => a * b;
+        const divide = (a, b) => a / b;
+        const subtract = (a, b) => a - b;
+        var output = document.getElementById("output");
+
+
+        
+    </script>
+    
+</body>
+</html>
